@@ -1,3 +1,5 @@
+import networkx as nx
+import numpy as np
 import pytest
 from conftest import PARKS, FakeEmbedder
 
@@ -60,3 +62,28 @@ def test_pagerank_favours_nearer_entities(toy):
     ppr = GraphRetriever(graph, chunks).pagerank(link(toy, "wolves"))
     assert ppr["gray wolf"] > ppr["aspen"] > ppr["enos mill"]
     assert sum(ppr.values()) == pytest.approx(1)
+
+
+def small_linker(*names):
+    graph = nx.MultiDiGraph()
+    for name, kind in names:
+        graph.add_node(name.lower(), name=name, type=kind, aliases=[])
+
+    class Same:
+        """Every text gets the same vector, so embedding similarity is always 1."""
+
+        def embed(self, texts):
+            return [np.ones(4) for _ in texts]
+    return EntityLinker(graph, {"glac": "Glacier National Park"}, Same())
+
+
+def test_capitalised_glacier_inside_a_sentence_is_the_park():
+    linker = small_linker(("Glacier National Park", "Park"), ("glacier", "Landform"))
+    assert {s["mention"]: s["type"] for s in linker.link("Which bears live in Glacier?")}["Glacier"] == "Park"
+    assert {s["mention"]: s["type"] for s in linker.link("How does a glacier move?")}["a glacier"] == "Landform"
+
+
+def test_numbers_and_generic_words_are_not_linked_by_similarity():
+    linker = small_linker(("2019", "TimePeriod"))
+    assert linker.link("2018 species?") == []
+    assert linker.link("What happened in 2019?")[0]["name"] == "2019"

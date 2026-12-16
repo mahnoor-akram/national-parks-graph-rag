@@ -1,0 +1,15 @@
+method	from	to
+alias	CCC	civilian conservation corps
+alias	Cervus canadensis	elk
+alias	Everglades	everglades national park
+alias	Franklin Delano Roosevelt	franklin d roosevelt
+alias	NPS	national park service
+alias	President Franklin Roosevelt	franklin d roosevelt
+alias	President Theodore Roosevelt	theodore roosevelt
+alias	Wolf	gray wolf
+alias	Yellowstone	yellowstone national park
+alias	Yosemite	yosemite national park
+alias	wolves	gray wolf
+fuzzy 100	ice glacier	glacier ice
+fuzzy 100	tectonic plate	plate tectonic
+fuzzy 96	civilc group	civic group
