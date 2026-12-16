@@ -1,4 +1,5 @@
 """Link a question to graph entities without an LLM: exact/alias, then fuzzy, then embedding."""
+import os
 import re
 
 import numpy as np
@@ -8,7 +9,7 @@ from .config import CACHE_DIR, EMBED_MODEL
 from .resolution import alias_map, normalize_name
 
 FUZZY_THRESHOLD = 90
-EMBED_THRESHOLD = 0.86
+EMBED_THRESHOLD = 0.75  # related pairs scored 0.75 or more, unrelated words below 0.67 in a small check
 MAX_NGRAM = 7
 MAX_SEEDS = 6
 STOP = set("""a an the of in on at to for from by with and or but is are was were be been do does did how what which who whom
@@ -42,6 +43,8 @@ class EntityLinker:
 
     def _embed(self, texts):
         if self.embedder is None:
+            # The model is public; do not send a stored Hugging Face login, which may have expired.
+            os.environ.setdefault("HF_HUB_DISABLE_IMPLICIT_TOKEN", "1")
             from fastembed import TextEmbedding
             self.embedder = TextEmbedding(EMBED_MODEL, cache_dir=str(CACHE_DIR / "fastembed"))
         v = np.asarray(list(self.embedder.embed(list(texts))), dtype=np.float32)

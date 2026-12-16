@@ -18,10 +18,10 @@ def build_graph(args):
     if args.extract and missing:
         config.load_env()
         client = GroqClient(config.CACHE_DIR, config.DAILY_REQUEST_BUDGET, config.TOKENS_PER_MINUTE)
-        calls, left = (missing + 1) // 2, config.DAILY_REQUEST_BUDGET - client.requests_today(config.AUX_MODEL)
-        print(f"{missing} chunks to extract: about {calls} requests; {left} left in today's budget")
+        calls, left = (missing + 1) // 2, int(config.DAILY_REQUEST_BUDGET - client.requests_used(config.AUX_MODEL))
+        print(f"{missing} chunks to extract: about {calls} requests; {left} left in the budget")
         if calls > left:
-            print("Saved work is kept. Run the same command again when the budget resets.")
+            print("Saved work is kept. Run the same command again as requests come back.")
         try:
             extract_all(client, chunks)
         except BudgetExceeded as exc:

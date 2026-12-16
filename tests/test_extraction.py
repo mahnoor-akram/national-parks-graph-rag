@@ -1,6 +1,6 @@
 from conftest import ent, make_chunk, rel
 
-from npgraph.extraction import quote_supported, validate
+from npgraph.extraction import by_passage, quote_supported, salvage, validate
 
 TEXT = "Gray wolves were reintroduced to Yellowstone\nin 1995.  The park’s elk declined afterwards."
 CHUNK = make_chunk("yell-ecology-01#c01", TEXT)
@@ -35,3 +35,18 @@ def test_bad_relations_are_dropped_with_a_reason():
         rel("elk", "FEEDS_ON", "elk", q))
     assert dropped == ["quote not in passage", "type signature", "endpoint not in entities",
                        "quote does not mention endpoint", "self relation"]
+
+
+def test_salvage_keeps_complete_items_from_a_broken_reply():
+    text = ('{"p1":{"entities":[{"name":"elk","type":"Species"}],"relations":[{"subject":"elk"}]},'
+            '"p2":{"entities":[{"name":"fire","type":"Event"}],"relations":[{"subject":"fire"},{"subject":"fi...')
+    assert salvage(text, 2) == {"p1": {"entities": [{"name": "elk", "type": "Species"}], "relations": [{"subject": "elk"}]},
+                                "p2": {"entities": [{"name": "fire", "type": "Event"}], "relations": [{"subject": "fire"}]}}
+    assert salvage("", 2) == {}
+    assert "p2" not in salvage('{"p1":{"entities":[],"relations":[]},"p2":{"entities":[{"name":"a"', 2)
+
+
+def test_list_wrapped_replies_are_accepted():
+    assert by_passage([{"p1": 1, "p2": 2}]) == by_passage([{"p1": 1}, {"p2": 2}]) == by_passage({"p1": 1, "p2": 2})
+    assert by_passage([{"p1": 1}, {"entities": [], "relations": []}]) == {"p1": 1, "p2": {"entities": [], "relations": []}}
+    assert by_passage("x") == {}

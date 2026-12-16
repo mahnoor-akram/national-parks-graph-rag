@@ -47,13 +47,13 @@ def test_identical_call_is_served_from_disk(make):
     c, _ = make(Response())
     assert c.chat("m", MSG, max_tokens=10)["cached"] is False
     assert c.chat("m", MSG, max_tokens=10)["cached"] is True
-    assert c.session.count == 1 and c.requests_today("m") == 1
+    assert c.session.count == 1 and round(c.requests_used("m")) == 1
 
 
 def test_retry_honours_retry_after(make):
     c, waits = make(Response(429, {"retry-after": "7"}), Response(503), Response())
     assert c.chat("m", MSG, max_tokens=10)["content"] == "ok"
-    assert waits[0] == 7 and c.requests_today("m") == 3
+    assert waits[0] == 7 and round(c.requests_used("m")) == 3
 
 
 def test_long_retry_after_stops(make):
@@ -75,6 +75,17 @@ def test_budget_is_enforced(make):
     with pytest.raises(BudgetExceeded):
         c.chat("m", MSG, max_tokens=11)
     assert c.session.count == 1
+
+
+def test_budget_refills_gradually(make):
+    clock = [1000.0]
+    c, _ = make(Response(), Response(), daily_budget=1, refill_s=864, now=lambda: clock[0])
+    c.chat("m", MSG, max_tokens=10)
+    clock[0] += 800
+    with pytest.raises(BudgetExceeded):
+        c.chat("m", MSG, max_tokens=11)
+    clock[0] += 100
+    assert c.chat("m", MSG, max_tokens=11)["content"] == "ok"
 
 
 def test_token_bucket_waits_for_refill():

@@ -75,16 +75,68 @@ def build_messages(chunks):
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": body}]
 
 
+def _read_items(text, start):
+    """Decode the objects of a JSON array one by one, stopping at the first that is broken."""
+    items, pos, decoder = [], start, json.JSONDecoder()
+    while True:
+        while pos < len(text) and text[pos] in " \r\n\t,":
+            pos += 1
+        try:
+            item, pos = decoder.raw_decode(text, pos)
+        except json.JSONDecodeError:
+            return items
+        items.append(item)
+
+
+def salvage(text, n):
+    """Recover complete entities and relations from a reply that broke off, usually by repeating itself."""
+    out, starts = {}, [text.find(f'"p{i}"') for i in range(1, n + 1)] + [len(text)]
+    for i in range(n):
+        if starts[i] < 0:
+            continue
+        part = text[starts[i]:starts[i + 1] if starts[i + 1] > 0 else len(text)]
+        fields = {k: re.search(rf'"{k}"\s*:\s*\[', part) for k in ("entities", "relations")}
+        if fields["relations"]:  # without this the entity list itself was cut off
+            out[f"p{i + 1}"] = {k: _read_items(part, m.end()) for k, m in fields.items() if m}
+    return out
+
+
+def by_passage(data):
+    """Accept {"p1": ..., "p2": ...} and the same thing wrapped in, or split across, a list."""
+    if isinstance(data, list):
+        out = {}
+        for i, part in enumerate(data, 1):
+            if isinstance(part, dict):
+                out.update({f"p{i}": part} if "entities" in part else part)  # an unlabelled passage goes by position
+        return out
+    return data if isinstance(data, dict) else {}
+
+
+def _log_salvage(chunks, text, data):
+    """Record what was recovered. duplicates shows how much of the reply was the model repeating itself."""
+    row = {"chunks": [c["chunk_id"] for c in chunks], "reply_chars": len(text)}
+    for i, c in enumerate(chunks, 1):
+        rel = [json.dumps(x, sort_keys=True) for x in data.get(f"p{i}", {}).get("relations", [])]
+        row[c["chunk_id"]] = {"relations": len(rel), "duplicates": len(rel) - len(set(rel)), "recovered": f"p{i}" in data}
+    GRAPH_DIR.mkdir(parents=True, exist_ok=True)
+    with (GRAPH_DIR / "salvage_log.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(row) + "\n")
+
+
 def request(client, chunks):
     """Return {chunk_id: raw object}. A chunk missing from a pair's reply is tried alone."""
     try:
         data, _ = client.chat_json(AUX_MODEL, build_messages(chunks), temperature=0, seed=SEED, max_tokens=3000, reasoning_effort="low")
     except (LLMError, json.JSONDecodeError) as exc:
         log.warning("Extraction failed for %s: %s", [c["chunk_id"] for c in chunks], str(exc)[:300])
-        data = {}
+        text = getattr(exc, "failed_generation", None) or ""
+        data = salvage(text, len(chunks))
+        if text:
+            _log_salvage(chunks, text, data)
+    data = by_passage(data)
     out = {}
     for i, c in enumerate(chunks, 1):
-        part = data.get(f"p{i}") if isinstance(data, dict) else None
+        part = data.get(f"p{i}")
         if isinstance(part, dict) and part.get("entities"):
             out[c["chunk_id"]] = part
         elif len(chunks) > 1:

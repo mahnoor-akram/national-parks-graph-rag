@@ -1,4 +1,4 @@
-"""Groq chat client: disk cache, token-bucket throttle, retries, daily ledger, usage log.
+"""Groq chat client: disk cache, token-bucket throttle, retries, request ledger, usage log.
 
 Self-contained (standard library and requests) so each repository can carry its own copy.
 """
@@ -18,11 +18,15 @@ log = logging.getLogger(__name__)
 
 
 class BudgetExceeded(RuntimeError):
-    """The local daily request budget, or the provider's long-window quota, is used up."""
+    """The local request budget, or the provider's long-window quota, is used up."""
 
 
 class LLMError(RuntimeError):
-    pass
+    """failed_generation holds the model's text when the provider rejected it as invalid JSON."""
+
+    def __init__(self, message, failed_generation=None):
+        super().__init__(message)
+        self.failed_generation = failed_generation
 
 
 def cache_key(model, messages, params):
@@ -75,28 +79,29 @@ class TokenBucket:
 
 class GroqClient:
     def __init__(self, cache_dir, daily_budget=90, tokens_per_minute=8000, max_retries=5, max_wait=120,
-                 session=None, sleep=time.sleep):
+                 refill_s=864, session=None, sleep=time.sleep, now=time.time):
         self.dir = Path(cache_dir)
         (self.dir / "llm").mkdir(parents=True, exist_ok=True)
         # Quotas belong to the account, so several projects may point at one ledger.
         self.ledger_path = Path(os.getenv("LLM_LEDGER_PATH") or self.dir / "ledger.json")
         self.budget, self.tpm, self.max_retries, self.max_wait = daily_budget, tokens_per_minute, max_retries, max_wait
+        self.refill_s, self.now = refill_s, now
         self.session, self.sleep, self.buckets = session or requests.Session(), sleep, {}
 
-    def _today(self):
-        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    def _ledger(self):
+        return json.loads(self.ledger_path.read_text()) if self.ledger_path.exists() else {}
 
-    def requests_today(self, model):
-        if not self.ledger_path.exists():
-            return 0
-        return json.loads(self.ledger_path.read_text()).get(self._today(), {}).get(model, 0)
+    def requests_used(self, model):
+        """Requests not yet refilled. Groq returns them gradually (100 a day is one every 864 s), not at midnight."""
+        row = self._ledger().get(model, {"used": 0, "at": 0})
+        return max(0.0, row["used"] - (self.now() - row["at"]) / self.refill_s)
 
     def _count(self, model):
-        data = json.loads(self.ledger_path.read_text()) if self.ledger_path.exists() else {}
-        day = data.setdefault(self._today(), {})
-        if day.get(model, 0) >= self.budget:
-            raise BudgetExceeded(f"Daily budget of {self.budget} requests reached for {model}")
-        day[model] = day.get(model, 0) + 1
+        used = self.requests_used(model)
+        if used + 1 > self.budget:
+            raise BudgetExceeded(f"Request budget of {self.budget} reached for {model}; one returns every {self.refill_s:.0f} s")
+        data = self._ledger()
+        data[model] = {"used": round(used + 1, 3), "at": self.now(), "total": data.get(model, {}).get("total", 0) + 1}
         tmp = self.ledger_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=1))
         tmp.replace(self.ledger_path)
@@ -142,8 +147,11 @@ class GroqClient:
                     return {**out, "cached": False}
                 error = f"HTTP {r.status_code}: {r.text[:300]}"
                 if r.status_code != 429 and r.status_code < 500:
-                    (self.dir / "last_error.json").write_text(r.text, encoding="utf-8")
-                    raise LLMError(error)
+                    try:
+                        partial = r.json()["error"].get("failed_generation")
+                    except (ValueError, KeyError, TypeError, AttributeError):
+                        partial = None
+                    raise LLMError(error, partial)
                 wait = parse_duration(r.headers.get("retry-after"))
                 if wait and wait > self.max_wait:
                     raise BudgetExceeded(f"Provider asks to wait {wait:.0f} s. {error}")
