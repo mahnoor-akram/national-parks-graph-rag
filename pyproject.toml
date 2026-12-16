@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "npgraph"
+version = "0.1.0"
+description = "Knowledge-graph RAG over National Park Service pages"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = ["live: calls the Groq API (needs GROQ_API_KEY); run with -m live"]
+addopts = "-m 'not live'"
+testpaths = ["tests"]

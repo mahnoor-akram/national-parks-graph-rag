@@ -1,0 +1,3 @@
+*.jsonl -text
+*.csv -text
+data/corpus/* -text
