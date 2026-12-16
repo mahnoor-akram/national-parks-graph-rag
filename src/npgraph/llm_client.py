@@ -79,14 +79,22 @@ class TokenBucket:
 
 class GroqClient:
     def __init__(self, cache_dir, daily_budget=90, tokens_per_minute=8000, max_retries=5, max_wait=120,
-                 refill_s=864, session=None, sleep=time.sleep, now=time.time):
+                 refill_s=864, wait_for_budget=False, output_tpm=None, session=None, sleep=time.sleep, now=time.time):
         self.dir = Path(cache_dir)
         (self.dir / "llm").mkdir(parents=True, exist_ok=True)
         # Quotas belong to the account, so several projects may point at one ledger.
         self.ledger_path = Path(os.getenv("LLM_LEDGER_PATH") or self.dir / "ledger.json")
         self.budget, self.tpm, self.max_retries, self.max_wait = daily_budget, tokens_per_minute, max_retries, max_wait
-        self.refill_s, self.now = refill_s, now
-        self.session, self.sleep, self.buckets = session or requests.Session(), sleep, {}
+        self.refill_s, self.now, self.wait_for_budget = refill_s, now, wait_for_budget
+        self.output_tpm, self.output_buckets = output_tpm or {}, {}
+        self.waited_s = 0.0  # time spent waiting for rate limits, so callers can exclude it from latency
+        self.session, self.sleep, self.buckets = session or requests.Session(), self._timed(sleep), {}
+
+    def _timed(self, sleep):
+        def wrapped(seconds):
+            self.waited_s += seconds
+            sleep(seconds)
+        return wrapped
 
     def _ledger(self):
         return json.loads(self.ledger_path.read_text()) if self.ledger_path.exists() else {}
@@ -96,10 +104,18 @@ class GroqClient:
         row = self._ledger().get(model, {"used": 0, "at": 0})
         return max(0.0, row["used"] - (self.now() - row["at"]) / self.refill_s)
 
-    def _count(self, model):
+    def _check_budget(self, model):
         used = self.requests_used(model)
+        if used + 1 > self.budget and self.wait_for_budget:
+            wait = (used + 1 - self.budget) * self.refill_s + 1
+            log.info("Budget reached for %s; waiting %.0f s for one request to return", model, wait)
+            self.sleep(wait)
+            used = self.requests_used(model)
         if used + 1 > self.budget:
             raise BudgetExceeded(f"Request budget of {self.budget} reached for {model}; one returns every {self.refill_s:.0f} s")
+
+    def _count(self, model):
+        used = self.requests_used(model)
         data = self._ledger()
         data[model] = {"used": round(used + 1, 3), "at": self.now(), "total": data.get(model, {}).get("total", 0) + 1}
         tmp = self.ledger_path.with_suffix(".tmp")
@@ -123,14 +139,19 @@ class GroqClient:
         error = ""
         for attempt in range(self.max_retries + 1):
             bucket.take(need)
-            self._count(model)
+            if model in self.output_tpm:  # max_tokens is reserved against the output limit
+                self.output_buckets.setdefault(model, TokenBucket(self.output_tpm[model], sleep=self.sleep)).take(params.get("max_tokens", 1024))
+            self._check_budget(model)
             log.debug("POST %s headers=%s", model, redact(headers))
             start, wait = time.perf_counter(), None
             try:
                 r = self.session.post(URL, headers=headers, json={"model": model, "messages": messages, **params}, timeout=120)
             except requests.RequestException as exc:
                 error = type(exc).__name__
+                if not isinstance(exc, requests.ConnectionError):  # a request that never left is not counted
+                    self._count(model)
             else:
+                self._count(model)
                 latency = time.perf_counter() - start
                 bucket.sync(r.headers)
                 if r.status_code == 200:
@@ -146,7 +167,7 @@ class GroqClient:
                                             "latency_s": out["latency_s"], "attempts": attempt + 1, "usage": out["usage"]}) + "\n")
                     return {**out, "cached": False}
                 error = f"HTTP {r.status_code}: {r.text[:300]}"
-                if r.status_code != 429 and r.status_code < 500:
+                if (r.status_code != 429 and r.status_code < 500) or "Request too large" in r.text:  # retrying cannot help
                     try:
                         partial = r.json()["error"].get("failed_generation")
                     except (ValueError, KeyError, TypeError, AttributeError):
@@ -155,6 +176,7 @@ class GroqClient:
                 wait = parse_duration(r.headers.get("retry-after"))
                 if wait and wait > self.max_wait:
                     raise BudgetExceeded(f"Provider asks to wait {wait:.0f} s. {error}")
+            log.warning("Attempt %d for %s failed: %s", attempt + 1, model, error[:200])
             if attempt < self.max_retries:
                 self.sleep(wait if wait is not None else min(2 ** attempt, 30))
         raise LLMError(f"Failed after {self.max_retries + 1} attempts: {error}")
