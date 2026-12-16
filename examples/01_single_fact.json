@@ -1,0 +1,256 @@
+{
+  "question": "What do wolves eat in Yellowstone?",
+  "mode": "graph",
+  "answer": "In Yellowstone, wolves primarily eat elk, which make up about 85% of their winter kills [yell-ecology-01#c01].",
+  "citations": [
+    "yell-ecology-01#c01"
+  ],
+  "seed_entities": [
+    {
+      "entity": "gray wolf",
+      "name": "gray wolf",
+      "type": "Species",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "wolves"
+    },
+    {
+      "entity": "yellowstone national park",
+      "name": "Yellowstone National Park",
+      "type": "Park",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "Yellowstone"
+    }
+  ],
+  "graph_paths": [
+    {
+      "nodes": [
+        "gray wolf",
+        "Yellowstone National Park"
+      ],
+      "steps": [
+        {
+          "subject": "gray wolf",
+          "predicate": "PART_OF",
+          "object": "Yellowstone National Park",
+          "chunk_id": "yell-ecology-01#c06",
+          "evidence": "the wolf population on the park’s northern range declined from 94 in 2007 to 50 by the end of 2015"
+        }
+      ]
+    }
+  ],
+  "retrieved_chunks": [
+    {
+      "chunk_id": "romo-ecology-02#c03",
+      "score": 0.20569
+    },
+    {
+      "chunk_id": "yell-ecology-01#c06",
+      "score": 0.20197
+    },
+    {
+      "chunk_id": "romo-ecology-02#c01",
+      "score": 0.19584
+    },
+    {
+      "chunk_id": "romo-ecology-02#c02",
+      "score": 0.17345
+    },
+    {
+      "chunk_id": "olym-ecology-01#c02",
+      "score": 0.12444
+    },
+    {
+      "chunk_id": "grsm-ecology-02#c03",
+      "score": 0.12058
+    }
+  ],
+  "triples": [
+    {
+      "subject": "gray wolf",
+      "predicate": "PART_OF",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-ecology-01#c06",
+      "evidence": "the wolf population on the park’s northern range declined from 94 in 2007 to 50 by the end of 2015",
+      "score": 0.07385
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "REINTRODUCED_TO",
+      "object": "Grand County",
+      "chunk_id": "romo-ecology-02#c01",
+      "evidence": "reintroducing 5 wolves in Grand County, CO",
+      "score": 0.05267
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "THREATENED_BY",
+      "object": "Fox",
+      "chunk_id": "romo-ecology-02#c03",
+      "evidence": "Wolves can be distinguished from other Canids (such as coyotes and foxes) by their physical features and size.",
+      "score": 0.03891
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "THREATENED_BY",
+      "object": "mountain lions",
+      "chunk_id": "romo-ecology-02#c02",
+      "evidence": "The cause of death was due to injuries from an apparent mountain lion attack.",
+      "score": 0.03815
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "THREATENED_BY",
+      "object": "coyotes",
+      "chunk_id": "romo-ecology-02#c03",
+      "evidence": "Wolves can be distinguished from other Canids (such as coyotes and foxes) by their physical features and size.",
+      "score": 0.03586
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "INHABITS",
+      "object": "Rocky Mountain National Park",
+      "chunk_id": "romo-ecology-02#c01",
+      "evidence": "Gray wolves are native to Colorado and Rocky Mountain National Park (RMNP).",
+      "score": 0.02283
+    },
+    {
+      "subject": "gray wolf",
+      "predicate": "REINTRODUCED_TO",
+      "object": "Rocky Mountain National Park",
+      "chunk_id": "romo-ecology-02#c02",
+      "evidence": "Colorado Parks and Wildlife (CPW) initiated its Colorado Wolf Restoration and Management Plan by reintroducing 5 wolves in Grand County, CO at an undisclosed location on state land.",
+      "score": 0.02283
+    },
+    {
+      "subject": "elk",
+      "predicate": "FEEDS_ON",
+      "object": "mountain lions",
+      "chunk_id": "yell-ecology-01#c01",
+      "evidence": "elk comprise approximately 85% of winter wolf kills and are an important food for bears, mountain lions",
+      "score": 0.00927
+    },
+    {
+      "subject": "mountain lions",
+      "predicate": "INHABITS",
+      "object": "Olympic National Park",
+      "chunk_id": "olym-geology-02#c04",
+      "evidence": "animal species from owls, to bats, to elk and deer, to bobcats and mountain lions",
+      "score": 0.00899
+    },
+    {
+      "subject": "Fox",
+      "predicate": "INHABITS",
+      "object": "Olympic National Park",
+      "chunk_id": "olym-geology-01#c08",
+      "evidence": "Even some animals are relatively new to the area including coyotes and foxes.",
+      "score": 0.00825
+    },
+    {
+      "subject": "bison",
+      "predicate": "INHABITS",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-history-01#c03",
+      "evidence": "animals such as the bison.",
+      "score": 0.00618
+    },
+    {
+      "subject": "elk",
+      "predicate": "FEEDS_ON",
+      "object": "coyotes",
+      "chunk_id": "yell-ecology-01#c01",
+      "evidence": "elk comprise approximately 85% of winter wolf kills and are an important food for bears, mountain lions, and at least 12 scavenger species, including bald eagles and coyotes",
+      "score": 0.00591
+    },
+    {
+      "subject": "elk",
+      "predicate": "THREATENED_BY",
+      "object": "coyotes",
+      "chunk_id": "grsm-ecology-02#c03",
+      "evidence": "young, sick, or injured elk may still fall prey to coyotes, bobcats, and black bears.",
+      "score": 0.00591
+    },
+    {
+      "subject": "coyotes",
+      "predicate": "INHABITS",
+      "object": "Olympic National Park",
+      "chunk_id": "olym-geology-01#c08",
+      "evidence": "Even some animals are relatively new to the area including coyotes and foxes.",
+      "score": 0.00567
+    },
+    {
+      "subject": "Horace M. Albright",
+      "predicate": "WORKED_IN",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-history-01#c04",
+      "evidence": "the park’s first superintendent under the new National Park Service was Horace M. Albright",
+      "score": 0.00566
+    },
+    {
+      "subject": "earthquake",
+      "predicate": "OCCURRED_IN",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-geology-01#c03",
+      "evidence": "several hundreds to thousands of earthquakes in the park each year",
+      "score": 0.00557
+    },
+    {
+      "subject": "Congress",
+      "predicate": "ESTABLISHED",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-history-01#c01",
+      "evidence": "Congress established Yellowstone National Park",
+      "score": 0.00552
+    },
+    {
+      "subject": "Yellowstone National Park",
+      "predicate": "FORMED_BY",
+      "object": "geologic activity",
+      "chunk_id": "yell-geology-01#c01",
+      "evidence": "All of this geologic activity formed the mountains, canyons, and plateaus that define the natural wonder that is Yellowstone National Park.",
+      "score": 0.00514
+    },
+    {
+      "subject": "deer",
+      "predicate": "INHABITS",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-ecology-01#c09",
+      "evidence": "Elk, deer, and moose in and near Yellowstone National Park",
+      "score": 0.00506
+    },
+    {
+      "subject": "Absaroka Mountains",
+      "predicate": "LOCATED_IN",
+      "object": "Yellowstone National Park",
+      "chunk_id": "yell-ecology-02#c05",
+      "evidence": "Absaroka Mountains along the eastern boundary of the park",
+      "score": 0.00466
+    }
+  ],
+  "abstained": false,
+  "abstain_reason": null,
+  "removed_citations": [],
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.004833469,
+      "prompt_tokens": 3321,
+      "prompt_time": 0.392891593,
+      "completion_tokens": 73,
+      "completion_time": 0.1575183,
+      "total_tokens": 3394,
+      "total_time": 0.550409893,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "latency_s": 1.855,
+    "cached": false
+  },
+  "latency_retrieval_ms": 909.3,
+  "latency_total_ms": 2776.8
+}

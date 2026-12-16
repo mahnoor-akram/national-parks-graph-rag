@@ -1,0 +1,340 @@
+{
+  "question": "Which parks did the Civilian Conservation Corps build trails in, and what species of bear live in Glacier?",
+  "mode": "graph",
+  "answer": "The knowledge base does not contain enough evidence to answer this question.",
+  "citations": [],
+  "seed_entities": [
+    {
+      "entity": "bear",
+      "name": "bears",
+      "type": "Species",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "bear"
+    },
+    {
+      "entity": "civilian conservation corps",
+      "name": "Civilian Conservation Corps",
+      "type": "Organization",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "the Civilian Conservation Corps"
+    },
+    {
+      "entity": "glacier national park",
+      "name": "Glacier National Park",
+      "type": "Park",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "Glacier"
+    },
+    {
+      "entity": "trail",
+      "name": "trail",
+      "type": "Place",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "trails"
+    }
+  ],
+  "graph_paths": [
+    {
+      "nodes": [
+        "bears",
+        "Olympic National Park",
+        "glacier",
+        "Glacier National Park",
+        "Civilian Conservation Corps"
+      ],
+      "steps": [
+        {
+          "subject": "bears",
+          "predicate": "INHABITS",
+          "object": "Olympic National Park",
+          "chunk_id": "olym-geology-02#c04",
+          "evidence": "hungry otters and bears"
+        },
+        {
+          "subject": "glacier",
+          "predicate": "LOCATED_IN",
+          "object": "Olympic National Park",
+          "chunk_id": "olym-geology-02#c03",
+          "evidence": "a glacier stands before you, actively creaking and groaning as it moves over the rocky land."
+        },
+        {
+          "subject": "Glacier National Park",
+          "predicate": "SHAPED_BY",
+          "object": "glacier",
+          "chunk_id": "glac-geology-01#c06",
+          "evidence": "the action of the more extended glaciers of the past"
+        },
+        {
+          "subject": "Civilian Conservation Corps",
+          "predicate": "ESTABLISHED",
+          "object": "Glacier National Park",
+          "chunk_id": "glac-history-01#c01",
+          "evidence": "Civilian Conservation Corps was set up"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "bears",
+        "Olympic National Park",
+        "glacier",
+        "Glacier National Park"
+      ],
+      "steps": [
+        {
+          "subject": "bears",
+          "predicate": "INHABITS",
+          "object": "Olympic National Park",
+          "chunk_id": "olym-geology-02#c04",
+          "evidence": "hungry otters and bears"
+        },
+        {
+          "subject": "glacier",
+          "predicate": "LOCATED_IN",
+          "object": "Olympic National Park",
+          "chunk_id": "olym-geology-02#c03",
+          "evidence": "a glacier stands before you, actively creaking and groaning as it moves over the rocky land."
+        },
+        {
+          "subject": "Glacier National Park",
+          "predicate": "SHAPED_BY",
+          "object": "glacier",
+          "chunk_id": "glac-geology-01#c06",
+          "evidence": "the action of the more extended glaciers of the past"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "Civilian Conservation Corps",
+        "Glacier National Park"
+      ],
+      "steps": [
+        {
+          "subject": "Civilian Conservation Corps",
+          "predicate": "ESTABLISHED",
+          "object": "Glacier National Park",
+          "chunk_id": "glac-history-01#c01",
+          "evidence": "Civilian Conservation Corps was set up"
+        }
+      ]
+    }
+  ],
+  "retrieved_chunks": [
+    {
+      "chunk_id": "grsm-ecology-01#c07",
+      "score": 0.19976
+    },
+    {
+      "chunk_id": "olym-geology-02#c04",
+      "score": 0.15817
+    },
+    {
+      "chunk_id": "grca-history-01#c02",
+      "score": 0.15212
+    },
+    {
+      "chunk_id": "olym-ecology-01#c01",
+      "score": 0.13643
+    },
+    {
+      "chunk_id": "grca-history-01#c01",
+      "score": 0.12231
+    },
+    {
+      "chunk_id": "glac-history-01#c01",
+      "score": 0.11498
+    }
+  ],
+  "triples": [
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "ESTABLISHED",
+      "object": "Glacier National Park",
+      "chunk_id": "glac-history-01#c01",
+      "evidence": "Civilian Conservation Corps was set up",
+      "score": 0.05886
+    },
+    {
+      "subject": "bears",
+      "predicate": "INHABITS",
+      "object": "Olympic National Park",
+      "chunk_id": "olym-ecology-01#c01",
+      "evidence": "We appreciate all reports of cougars, bears, and mountain goats.",
+      "score": 0.05812
+    },
+    {
+      "subject": "elk",
+      "predicate": "FEEDS_ON",
+      "object": "bears",
+      "chunk_id": "yell-ecology-01#c01",
+      "evidence": "elk comprise approximately 85% of winter wolf kills and are an important food for bears",
+      "score": 0.03879
+    },
+    {
+      "subject": "glacier",
+      "predicate": "LOCATED_IN",
+      "object": "Olympic National Park",
+      "chunk_id": "olym-geology-01#c05",
+      "evidence": "These are evidence of glaciers shifting and moving.",
+      "score": 0.01808
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Bright Angel Campground",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Bright Angel Campground sits on the site of the CCC camp at Phantom Ranch.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Bright Angel Trail",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Hikers still use the resthouses along the Bright Angel Trail.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "CCC camp at Phantom Ranch",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Bright Angel Campground sits on the site of the CCC camp at Phantom Ranch.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Clear Creek Trail",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Specific Grand Canyon projects included the Clear Creek, Ribbon Falls and Upper Ribbon Falls trails.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Ribbon Falls Trail",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Specific Grand Canyon projects included the Clear Creek, Ribbon Falls and Upper Ribbon Falls trails.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Royal Palm State Park",
+      "chunk_id": "ever-history-01#c03",
+      "evidence": "Civilian Conservation Corps Company 262 completed trail work, planted trees, constructed telephone lines, repaired storm damaged structures, and completed other tasks for Royal Palm State Park.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Civilian Conservation Corps",
+      "predicate": "WORKED_IN",
+      "object": "Upper Ribbon Falls Trail",
+      "chunk_id": "grca-history-01#c02",
+      "evidence": "Specific Grand Canyon projects included the Clear Creek, Ribbon Falls and Upper Ribbon Falls trails.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Department of Agriculture",
+      "predicate": "WORKED_IN",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "grca-history-01#c01",
+      "evidence": "The Departments of Agriculture and Interior designated the projects and supervised the CCC boys while on the job.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Department of Interior",
+      "predicate": "WORKED_IN",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "grca-history-01#c01",
+      "evidence": "The Departments of Agriculture and Interior designated the projects and supervised the CCC boys while on the job.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Department of Labor",
+      "predicate": "WORKED_IN",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "grca-history-01#c01",
+      "evidence": "The Department of Labor cooperated with local welfare agencies to select the most needy young men.",
+      "score": 0.01054
+    },
+    {
+      "subject": "Department of War",
+      "predicate": "WORKED_IN",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "grca-history-01#c01",
+      "evidence": "The Department of War transported the men, supervised them in their barracks, and managed their pay, food and medical care.",
+      "score": 0.01054
+    },
+    {
+      "subject": "New Deal",
+      "predicate": "ESTABLISHED",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "zion-history-01#c01",
+      "evidence": "New Deal programs strove to stimulate the economy during the difficult times of the Great Depression.",
+      "score": 0.00918
+    },
+    {
+      "subject": "glacier",
+      "predicate": "LOCATED_IN",
+      "object": "Glacier National Park",
+      "chunk_id": "glac-geology-01#c01",
+      "evidence": "there were about 80 glaciers in what would eventually become Glacier National Park",
+      "score": 0.00847
+    },
+    {
+      "subject": "Glacier National Park",
+      "predicate": "ASSOCIATED_WITH",
+      "object": "glacier",
+      "chunk_id": "glac-geology-01#c06",
+      "evidence": "Glacier National Park derives its name and much of its interest from the presence of many small glaciers",
+      "score": 0.00847
+    },
+    {
+      "subject": "Glacier National Park",
+      "predicate": "SHAPED_BY",
+      "object": "glacier",
+      "chunk_id": "glac-geology-01#c06",
+      "evidence": "the action of the more extended glaciers of the past",
+      "score": 0.00847
+    },
+    {
+      "subject": "Franklin Delano Roosevelt",
+      "predicate": "ESTABLISHED",
+      "object": "Civilian Conservation Corps",
+      "chunk_id": "acad-history-01#c01",
+      "evidence": "Roosevelt saw an opportunity to mobilize hundreds of thousands of young men and put them to work in the service of nature.",
+      "score": 0.00842
+    }
+  ],
+  "abstained": true,
+  "abstain_reason": "model judged the context insufficient",
+  "removed_citations": [],
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.005191775,
+      "prompt_tokens": 3606,
+      "prompt_time": 0.148534532,
+      "completion_tokens": 113,
+      "completion_time": 0.239474551,
+      "total_tokens": 3719,
+      "total_time": 0.388009083,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 78
+      }
+    },
+    "latency_s": 0.54,
+    "cached": false
+  },
+  "latency_retrieval_ms": 17308.4,
+  "latency_total_ms": 34667.5
+}

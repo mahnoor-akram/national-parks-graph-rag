@@ -35,17 +35,30 @@ def context_ids(out):
     return ids | {s["chunk_id"] for p in out.get("graph_paths", []) for s in p["steps"]}
 
 
+def passage_ids(out):
+    """Chunks shown as passages. Leaves out chunks of which only a quoted relation was shown."""
+    if out.get("llm") is None:
+        return set()
+    return {x["chunk_id"] for x in (out["kept_strips"] if out["mode"] == "corrective" else out["retrieved_chunks"])}
+
+
+# Facts that the question itself already states, found after judging. An answer has no reason to repeat them.
+STATED_IN_QUESTION = {"q11": [3], "q13": [2], "q14": [2]}
+
+
 def score_run(q, run, chunks):
     out = run["output"]
     ctx, cited, removed = context_ids(out), out["citations"], out["removed_citations"]
     row = {"qid": q["qid"], "type": q["type"], "abstained": out["abstained"], "abstain_reason": out["abstain_reason"],
            "context_chunks": len(ctx), "cache_hit": run["cache_hit"], "latency_retrieval_ms": out["latency_retrieval_ms"],
-           "latency_total_ms": out["latency_total_ms"], "llm_calls": run["llm_calls"],
+           # Retrieval time plus the answering call itself. Wall time would include waits for rate limits in one system only.
+           "latency_total_ms": round(out["latency_retrieval_ms"] + 1000 * (out.get("llm") or {}).get("latency_s", 0), 1), "llm_calls": run["llm_calls"],
            "citation_validity": len(cited) / (len(cited) + len(set(removed))) if cited or removed else None}
     if q["type"] != "unanswerable":
         gold_docs, gold_chunks, docs = set(q["gold_doc_ids"]), set(q["gold_chunk_ids"]), {doc(c) for c in ctx}
         row["doc_recall"] = len(gold_docs & docs) / len(gold_docs)
         row["chunk_hit"] = len(gold_chunks & ctx) / len(gold_chunks)
+        row["passage_hit"] = len(gold_chunks & passage_ids(out)) / len(gold_chunks)
         row["doc_precision"] = len(gold_docs & docs) / len(docs) if docs else None
         quotes = [norm(e["quote"]) for e in q["fact_evidence"]]
         good = [c for c in cited if c in gold_chunks or any(x in norm(chunks[c]) for x in quotes)]
@@ -68,7 +81,7 @@ def summarize(rows):
     fresh = [r for r in rows if not r["cache_hit"]]
     models = sorted({m for r in rows for m in r["llm_calls"]})
     return {"n": len(rows), "abstained": sum(r["abstained"] for r in rows),
-            **{k: mean([r.get(k) for r in rows]) for k in ("doc_recall", "chunk_hit", "doc_precision", "citation_validity", "citation_precision", "context_chunks")},
+            **{k: mean([r.get(k) for r in rows]) for k in ("doc_recall", "chunk_hit", "passage_hit", "doc_precision", "citation_validity", "citation_precision", "context_chunks")},
             "latency_n": len(fresh), "cached_runs": len(rows) - len(fresh),
             **{f"{k}_{name}": f([r[f"latency_{k}_ms"] for r in fresh]) if fresh else None
                for k in ("retrieval", "total") for name, f in (("median", statistics.median), ("p90", lambda v: percentile(v, 0.9)))},
@@ -78,9 +91,11 @@ def summarize(rows):
 def add_judged(rows, judged):
     """Counts of judged results. Abstentions on answerable questions have fact recall 0 and are counted separately."""
     out = {"answered": 0, "correct": 0, "partial": 0, "incorrect": 0, "grounded_yes": 0, "grounded_partial": 0, "grounded_no": 0,
-           "facts_found": 0, "facts_total": 0, "not_judged": 0}
+           "facts_found": 0, "facts_total": 0, "new_facts_found": 0, "new_facts_total": 0, "not_judged": 0}
     for r in rows:
+        skip = STATED_IN_QUESTION.get(r["qid"], [])
         out["facts_total"] += r["n_facts"]
+        out["new_facts_total"] += r["n_facts"] - len(skip)
         if r["abstained"]:
             continue
         out["answered"] += 1
@@ -93,6 +108,7 @@ def add_judged(rows, judged):
         out[j["correctness"]] += 1
         out["grounded_" + j["grounded"]] += 1
         out["facts_found"] += sum(j["facts"])
+        out["new_facts_found"] += sum(f for i, f in enumerate(j["facts"]) if i not in skip)
     return out
 
 

@@ -1,0 +1,241 @@
+{
+  "question": "How did John Muir and Enos Mills each help to create a national park?",
+  "mode": "graph",
+  "answer": "John Muir lobbied successfully for the creation of Yosemite National Park in 1890 and his persuasive writings also helped secure the establishment of Grand Canyon and Sequoia national parks [yose-history-01#c03]. Enos Mills, a naturalist and guide, spent years lecturing, writing, and lobbying Congress, which led to the signing of the Rocky Mountain National Park Act in 1915 and the park’s creation [romo-history-01#c02].",
+  "citations": [
+    "yose-history-01#c03",
+    "romo-history-01#c02"
+  ],
+  "seed_entities": [
+    {
+      "entity": "enos mill",
+      "name": "Enos Mills",
+      "type": "Person",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "Enos Mills"
+    },
+    {
+      "entity": "john muir",
+      "name": "John Muir",
+      "type": "Person",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "John Muir"
+    }
+  ],
+  "graph_paths": [],
+  "retrieved_chunks": [
+    {
+      "chunk_id": "yose-history-01#c03",
+      "score": 0.53093
+    },
+    {
+      "chunk_id": "romo-history-01#c02",
+      "score": 0.48155
+    },
+    {
+      "chunk_id": "yose-history-01#c01",
+      "score": 0.41123
+    },
+    {
+      "chunk_id": "yose-history-01#c02",
+      "score": 0.21975
+    },
+    {
+      "chunk_id": "yose-ecology-01#c01",
+      "score": 0.08861
+    },
+    {
+      "chunk_id": "yose-ecology-01#c03",
+      "score": 0.0495
+    }
+  ],
+  "triples": [
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Alaska",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "he traveled to Alaska as a correspondent for the San Francisco Bulletin",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "High Sierra",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "Muir guided a flock of 2,000 sheep to the Tuolumne Meadows in the High Sierra",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Los Angeles hospital",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "he died in a Los Angeles hospital",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Lower Yosemite Fall trail",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "sawmill alongside the present-day Lower Yosemite Fall trail",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Mount Hoffmann",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "quill made from a golden eagle feather found on Yosemite’s Mount Hoffmann",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Mount Rainier",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "achieved an historic ascent of Mount Rainier in Washington in 1888",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "O’Shaughnessy Dam",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "fought a bitter and ultimately unsuccessful crusade against construction of the O’Shaughnessy Dam",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "sawmill",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "Muir found regular work at a newly constructed sawmill",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Sierra Club",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "oversight of the Sierra Club",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Yosemite Creek cabin",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "Muir started building his own Yosemite Creek cabin",
+      "score": 0.02854
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Tuolumne Meadows",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "Muir guided a flock of 2,000 sheep to the Tuolumne Meadows",
+      "score": 0.02434
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "ESTABLISHED",
+      "object": "Sequoia national parks",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "His published writings were also instrumental in the creation of Grand Canyon and Sequoia national parks",
+      "score": 0.02416
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Sequoia national parks",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "His published writings were also instrumental in the creation of Grand Canyon and Sequoia national parks",
+      "score": 0.02416
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Congress",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "Congress authorized the dam’s construction",
+      "score": 0.02249
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "ESTABLISHED",
+      "object": "Grand Canyon",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "His published writings were also instrumental in the creation of Grand Canyon",
+      "score": 0.01797
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Grand Canyon",
+      "chunk_id": "yose-history-01#c03",
+      "evidence": "His published writings were also instrumental in the creation of Grand Canyon",
+      "score": 0.01797
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "ADVOCATED_FOR",
+      "object": "Yosemite National Park",
+      "chunk_id": "yose-history-01#c02",
+      "evidence": "Muir convinced Johnson that the area could only be saved if it was incorporated into a national park",
+      "score": 0.00885
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "ESTABLISHED",
+      "object": "Yosemite National Park",
+      "chunk_id": "yose-history-01#c01",
+      "evidence": "John Muir has inspired Yosemite’s travelers to see under the surface through his poetic imagery",
+      "score": 0.00885
+    },
+    {
+      "subject": "John Muir",
+      "predicate": "WORKED_IN",
+      "object": "Yosemite National Park",
+      "chunk_id": "yose-history-01#c02",
+      "evidence": "Muir’s visits to Yosemite became less frequent",
+      "score": 0.00885
+    },
+    {
+      "subject": "Tuolumne Meadows",
+      "predicate": "LOCATED_IN",
+      "object": "Yosemite National Park",
+      "chunk_id": "yose-ecology-01#c03",
+      "evidence": "This zone can be seen from the Tuolumne Meadows area east to Tioga Pass",
+      "score": 0.00752
+    }
+  ],
+  "abstained": false,
+  "abstain_reason": null,
+  "removed_citations": [],
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.005573378,
+      "prompt_tokens": 3717,
+      "prompt_time": 0.190914538,
+      "completion_tokens": 184,
+      "completion_time": 0.381783287,
+      "total_tokens": 3901,
+      "total_time": 0.572697825,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 69
+      }
+    },
+    "latency_s": 1.802,
+    "cached": false
+  },
+  "latency_retrieval_ms": 11451.4,
+  "latency_total_ms": 13262.3
+}

@@ -1,0 +1,227 @@
+{
+  "question": "What is the entrance fee for Zion National Park?",
+  "mode": "graph",
+  "answer": "The knowledge base does not contain enough evidence to answer this question.",
+  "citations": [],
+  "seed_entities": [
+    {
+      "entity": "zion national park",
+      "name": "Zion National Park",
+      "type": "Park",
+      "score": 1.0,
+      "method": "exact",
+      "mention": "Zion National Park"
+    }
+  ],
+  "graph_paths": [],
+  "retrieved_chunks": [
+    {
+      "chunk_id": "zion-geology-01#c02",
+      "score": 0.45164
+    },
+    {
+      "chunk_id": "zion-history-02#c02",
+      "score": 0.3354
+    },
+    {
+      "chunk_id": "zion-history-02#c05",
+      "score": 0.31464
+    },
+    {
+      "chunk_id": "zion-history-02#c04",
+      "score": 0.28201
+    },
+    {
+      "chunk_id": "zion-ecology-01#c01",
+      "score": 0.26348
+    },
+    {
+      "chunk_id": "zion-geology-01#c01",
+      "score": 0.25157
+    }
+  ],
+  "triples": [
+    {
+      "subject": "collapse",
+      "predicate": "OCCURRED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-history-02#c05",
+      "evidence": "In 1958, collapse of a sandstone pillar west of Gallery #3 broke the top out of that gallery and flushed tons of debris into the tunnel, causing it to close for several weeks.",
+      "score": 0.05438
+    },
+    {
+      "subject": "Nevada Contracting Company",
+      "predicate": "WORKED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-history-02#c03",
+      "evidence": "Nevada Contracting Company of Fallon, Nevada began carving a series of seven switchbacks from the canyon floor up to the sandstone cliffs above",
+      "score": 0.0469
+    },
+    {
+      "subject": "Crater Hill",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c02",
+      "evidence": "The most recent eruption, known as Crater Hill, erupted just below the West Temple",
+      "score": 0.03807
+    },
+    {
+      "subject": "Firepit",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c02",
+      "evidence": "Four others erupted along the Kolob Terrace Road 220,000 to 310,000 years ago, including Firepit",
+      "score": 0.03807
+    },
+    {
+      "subject": "Kolob Terrace Road",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-ecology-01#c01",
+      "evidence": "on the Kolob Terrace Road near Lava Point",
+      "score": 0.03807
+    },
+    {
+      "subject": "Kolob Volcano",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c02",
+      "evidence": "Kolob Volcano (near Lava Point) is the oldest inside the park",
+      "score": 0.03807
+    },
+    {
+      "subject": "Lava Point",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-ecology-01#c01",
+      "evidence": "on the Kolob Terrace Road near Lava Point",
+      "score": 0.03807
+    },
+    {
+      "subject": "Sentinel Slide",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c02",
+      "evidence": "This slide was active again in 1995, damaging the road",
+      "score": 0.03807
+    },
+    {
+      "subject": "Zion National Park",
+      "predicate": "PART_OF",
+      "object": "State of Utah",
+      "chunk_id": "zion-history-02#c02",
+      "evidence": "the state of Utah",
+      "score": 0.03807
+    },
+    {
+      "subject": "Zion National Park",
+      "predicate": "PROTECTS",
+      "object": "California condor",
+      "chunk_id": "zion-ecology-01#c02",
+      "evidence": "Zion National Park is a refuge for endangered and threatened species",
+      "score": 0.03737
+    },
+    {
+      "subject": "Grand Staircase",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c01",
+      "evidence": "forming a feature called the Grand Staircase, a series of colorful cliffs stretching between Bryce Canyon and the Grand Canyon.",
+      "score": 0.03179
+    },
+    {
+      "subject": "Tunnel",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-history-02#c05",
+      "evidence": "The tunnel is 1.1 miles long.",
+      "score": 0.02964
+    },
+    {
+      "subject": "Virgin River",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-geology-01#c02",
+      "evidence": "Virgin River is still excavating",
+      "score": 0.0288
+    },
+    {
+      "subject": "Zion-Mount Carmel Highway and Tunnel",
+      "predicate": "LOCATED_IN",
+      "object": "Zion National Park",
+      "chunk_id": "zion-history-02#c02",
+      "evidence": "Zion-Mount Carmel Highway and Tunnel",
+      "score": 0.0282
+    },
+    {
+      "subject": "Nevada Contracting Company",
+      "predicate": "BUILT",
+      "object": "Zion-Mount Carmel Highway and Tunnel",
+      "chunk_id": "zion-history-02#c04",
+      "evidence": "undertaken by the men of the Nevada Contracting Company",
+      "score": 0.02695
+    },
+    {
+      "subject": "Zion National Park",
+      "predicate": "LOCATED_IN",
+      "object": "Colorado Plateau",
+      "chunk_id": "zion-geology-01#c01",
+      "evidence": "Zion National Park is located along the edge of a region known as the Colorado Plateau.",
+      "score": 0.02577
+    },
+    {
+      "subject": "Grand Staircase",
+      "predicate": "FORMED_BY",
+      "object": "uplift",
+      "chunk_id": "zion-geology-01#c01",
+      "evidence": "the rock layers have been uplifted, tilted, and eroded, forming a feature called the Grand Staircase",
+      "score": 0.02509
+    },
+    {
+      "subject": "Tunnel",
+      "predicate": "SHAPED_BY",
+      "object": "sandstone",
+      "chunk_id": "zion-history-02#c05",
+      "evidence": "Because the tunnel passes through soft sandstone, it has been reinforced throughout the years.",
+      "score": 0.01973
+    },
+    {
+      "subject": "Tunnel",
+      "predicate": "LOCATED_IN",
+      "object": "Zion-Mount Carmel Highway",
+      "chunk_id": "zion-history-02#c05",
+      "evidence": "The tunnel is 1.1 miles long.",
+      "score": 0.01377
+    },
+    {
+      "subject": "Zion-Mount Carmel Highway and Tunnel",
+      "predicate": "PART_OF",
+      "object": "Zion-Mount Carmel Highway",
+      "chunk_id": "zion-history-02#c04",
+      "evidence": "construction of the 1.1-mile tunnel through the heart of the sandstone cliffs to connect the new road",
+      "score": 0.01367
+    }
+  ],
+  "abstained": true,
+  "abstain_reason": "model judged the context insufficient",
+  "removed_citations": [],
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.385870197,
+      "prompt_tokens": 3672,
+      "prompt_time": 0.219477101,
+      "completion_tokens": 45,
+      "completion_time": 0.095580028,
+      "total_tokens": 3717,
+      "total_time": 0.315057129,
+      "completion_tokens_details": {
+        "reasoning_tokens": 10
+      }
+    },
+    "latency_s": 0.842,
+    "cached": false
+  },
+  "latency_retrieval_ms": 35.7,
+  "latency_total_ms": 51190.3
+}
