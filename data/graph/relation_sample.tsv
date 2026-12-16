@@ -1,0 +1,51 @@
+n	verdict	subject	predicate	object	chunk_id	quote	comment
+1	supported	Yellowstone National Park	FORMED_BY	geologic activity	yell-geology-01#c01	All of this geologic activity formed the mountains, canyons, and plateaus that define the natural wonder that is Yellowstone National Park.	
+2	wrong	elk	FEEDS_ON	coyotes	yell-ecology-01#c01	elk comprise approximately 85% of winter wolf kills and are an important food for bears, mountain lions, and at least 12 scavenger species, including bald eagles and coyotes	direction reversed: coyotes feed on elk
+3	supported	Mount Ritter	LOCATED_IN	Yosemite National Park	yose-overview-01#c02	crystal-clear lakes set in glacial basins adjacent to massive Mounts Ritter and Banner	
+4	supported	U-shaped valley	SHAPED_BY	glacier	grca-geology-01#c04	Mountain glaciers create U-shaped valleys by plucking and scouring.	
+5	supported	El Portal Administrative Site	LOCATED_IN	Yosemite National Park	yose-ecology-01#c01	El Portal Administrative Site, which is at approximately 1,800 feet (549 m).	
+6	supported	Hoh River	LOCATED_IN	Olympic National Park	olym-geology-02#c04	the Hoh River, you may notice a brilliant blue, silty color created by the glacier that feeds its headwaters	
+7	wrong	geologic activity	SHAPED_BY	Earth’s crust	yell-geology-01#c01	Earth’s crust has been compressed, pulled apart, glaciated, eroded, and subjected to volcanism.	the text says activity shaped the crust
+8	supported	Royal Palm National Park	PART_OF	Everglades National Park	ever-history-01#c02	incorporated by Everglades National Park	
+9	supported	named glaciers	LOCATED_IN	Glacier National Park	glac-geology-01#c08	"named glaciers" constitute a subset of the total perennial snow and ice inventory of GNP	
+10	supported	Fox	INHABITS	Olympic National Park	olym-ecology-01#c02	coyotes, foxes, oppossums, and mountain goats have moved to the area	
+11	supported	spruce	INHABITS	Acadia's mountains	acad-geology-02#c01	Further down the mountains, spruce and pitch pine forests densely cover landscape.	
+12	supported	owl	INHABITS	Olympic National Park	olym-geology-02#c04	animal species from owls	
+13	supported	George Bird Grinnell	ADVOCATED_FOR	Yellowstone National Park	yell-history-01#c03	Its editor, renowned naturalist George Bird Grinnell, helped create a national outcry.	
+14	supported	mountain lions	INHABITS	Olympic National Park	olym-geology-02#c04	animal species from owls, to bats, to elk and deer, to bobcats and mountain lions	
+15	wrong	Mission 66	PROTECTS	Yellowstone National Park	yell-history-01#c05	Mission 66 revitalized many national parks; in Yellowstone, intended to be the program’s showpiece	the text says the programme revitalized parks
+16	supported	Kolb Studio	PART_OF	Grand Canyon National Park	grca-history-02#c03	Kolb Studio to include a large auditorium	
+17	wrong	National Register of Historic Places	ESTABLISHED	Beatrice Willard Alpine Tundra Research Plots	romo-ecology-01#c05	Listed on the National Register of Historic Places, the Beatrice Willard Alpine Tundra Research Plots	listed on the register, not established by it
+18	wrong	EPA	ESTABLISHED	carbon-doubling scenario	glac-geology-01#c09	EPA’s 1989 forecast of a doubling of atmospheric carbon dioxide	a forecast, not something established
+19	wrong	U.S. government	ESTABLISHED	Rocky Mountain National Park	romo-history-01#c01	U.S. government acquired the land now known as Rocky Mountain National Park	the government acquired the land
+20	supported	Grand Ditch	LOCATED_IN	Never Summer Range	romo-history-01#c02	Grand Ditch in the Never Summer Range	
+21	supported	Mount Olympus	LOCATED_IN	Olympic National Park	olym-geology-02#c01	From the 7,980-foot (2,432-meter) summit of Mount Olympus	
+22	supported	State of Montana	ESTABLISHED	Gardiner Late Hunt	yell-ecology-01#c06	Gardiner Late Hunt (2010: 6,070) just north of the park's boundary. This hunt was initiated by the State of Montana in 1976	
+23	supported	blue oak	INHABITS	Yosemite National Park	yose-ecology-01#c01	Plants within this zone include chamise, ceanothus, manzanita, blue oak, interior live oak, and gray pine.	
+24	supported	chamise	INHABITS	Yosemite National Park	yose-ecology-01#c01	Plants within this zone include chamise, ceanothus, manzanita, blue oak, interior live oak, and gray pine.	
+25	wrong	Big Cypress Swamp	LOCATED_IN	Everglades National Park	ever-geology-01#c05	Big Cypress Swamp subprovince defines the western boundary of the Everglades subprovince.	the swamp borders the Everglades subprovince
+26	supported	rock glacier	LOCATED_IN	Glacier National Park	glac-geology-01#c08	rock glaciers do respond morphologically to temperature changes	
+27	supported	glacier	LOCATED_IN	Olympic National Park	olym-geology-01#c06	glaciers present today continue to move	
+28	supported	CCC program	OCCURRED_IN	Grand Canyon National Park	grca-history-01#c02	The CCC program ended in 1942, as unemployment ceased to be a problem.	
+29	wrong	Olympic National Park	PROTECTS	lush forests	olym-geology-01#c13	It creates alpine habitats, lush forests, and coastal cliffs.	the text does not speak of protection
+30	wrong	Kayenta Formation	PART_OF	Virgin River	zion-geology-01#c02	the river has reached the softer Kayenta Formation below	the river cuts the formation; it is not part of it
+31	supported	gray wolf	INHABITS	Rocky Mountain National Park	romo-ecology-02#c01	Gray wolves are native to Colorado and Rocky Mountain National Park (RMNP).	
+32	wrong	Everglades National Park	LOCATED_IN	Caribbean	ever-ecology-01#c01	Located at the confluence of temperate North America and the tropical Caribbean	the park lies at the edge of the region
+33	unclear	Civilian Conservation Corps	WORKED_IN	Bright Angel Trail	grca-history-01#c02	Hikers still use the resthouses along the Bright Angel Trail.	true in the page, but the quote does not name the builder
+34	supported	Hurricane Ridge	LOCATED_IN	Olympic National Park	olym-geology-01#c03	Millions of visitors each year traverse the high and winding road up to Hurricane Ridge	
+35	supported	Verkamp's Visitor Center	LOCATED_IN	Grand Canyon National Park	grca-history-02#c02	The National Park Service bought the building and opened Verkamp's Visitor Center in November 2008.	
+36	supported	alpine zone	LOCATED_IN	Yosemite National Park	yose-ecology-01#c03	The alpine zone of Yosemite begins near the 9,500 foot	
+37	supported	Laramide Orogeny	OCCURRED_IN	Mesozoic Era	grca-geology-01#c02	The Laramide Orogeny began about 70 million years ago during the Mesozoic Era	
+38	supported	Jackson Glacier	LOCATED_IN	Glacier National Park	glac-geology-01#c04	When you view Jackson Glacier from Going-to-the-Sun Road you stand in a valley carved by a Pleistocene glacier	
+39	supported	Fox	INHABITS	Olympic National Park	olym-geology-01#c08	Even some animals are relatively new to the area including coyotes and foxes.	
+40	supported	ocean	LOCATED_IN	Olympic National Park	olym-ecology-01#c01	Mountains, valleys, forests, rivers and ocean all define the landscape of Olympic National Park.	
+41	supported	Normal fault	FORMED_BY	Extensional tectonics	grca-geology-01#c09	Normal faults form in response to extensional tectonics or in other words when a region is being slowly pulled apart.	
+42	supported	snow fields	LOCATED_IN	Glacier National Park	glac-geology-01#c01	many snow fields	
+43	wrong	Southwest Harbor	PART_OF	Acadia National Park	acad-history-01#c02	near Southwest Harbor, the Great Pond Camp	a camp near a town; the town is not part of the park
+44	supported	elk	INHABITS	Yellowstone National Park	yell-ecology-01#c01	Yellowstone provides summer range for an estimated 10,000–20,000 elk (Cervus canadensis) from six to seven herds	
+45	supported	Cranberry Island Volcanics	LOCATED_IN	Mount Desert Island	acad-geology-01#c01	light-colored Cranberry Island Volcanics and deposited layers of ash in the developing Bar Harbor Formation	
+46	wrong	Yellowstone National Park	LOCATED_IN	Bridger-Teton National Forest	yell-history-01#c04	The Yellowstone’s headwaters remain outside the park in Bridger-Teton National Forest	only the headwaters lie in the forest
+47	supported	California condor	FEEDS_ON	cattle	zion-ecology-01#c02	Condors are scavengers - eating only dead animals, mostly larger mammals such as deer, elk, and occasionally domestic sheep or cattle	
+48	supported	moss	INHABITS	Cadillac Mountain	acad-geology-02#c02	Herbs like three-toothed cinquefoil is commonly seen, as are the bryoid layer of lichens and mosses on rocky outcrops.	
+49	supported	American pika	INHABITS	tundra	romo-ecology-01#c04	American pika, gather all the food they need for the winter, store it in hay piles, and stay active in winter	
+50	supported	Glen Canyon Dam	ASSOCIATED_WITH	Grand Canyon National Park	grca-geology-01#c08	controlled by Glen Canyon Dam, the Colorado River through Grand Canyon	

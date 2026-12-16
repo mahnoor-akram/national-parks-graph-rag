@@ -57,7 +57,10 @@ Community detection and community summaries, so this is not Microsoft's GraphRAG
 
 Most drops were quotes that do not mention both entities (148), types that do not fit the predicate (145) and quotes not found in the chunk (76). Full figures are in `data/graph/graph_stats.md`, and every dropped relation is in `data/graph/dropped_relations.jsonl`. Extraction took 139 successful calls.
 
-**Relation quality.** In a random sample of 50 kept relations, 37 were supported by their quote, 12 were wrong and 1 was unclear (74% supported). A large language model made this check by reading each quote; no person has reviewed it. Typical errors are reversed direction (elk FEEDS_ON coyotes) and ESTABLISHED used for "listed" or "acquired".
+**Relation quality.** In a random sample of 50 kept relations, 37 were supported by their quote, 12 were wrong and 1 was unclear (74% supported). A large language model made this check by reading each quote; no person has reviewed it. The sample and verdicts are in `data/graph/relation_sample.tsv`. Two wrong ones:
+
+- *elk FEEDS_ON coyotes*, from "elk … are an important food for … bald eagles and coyotes" (direction reversed)
+- *National Register of Historic Places ESTABLISHED Beatrice Willard Alpine Tundra Research Plots*, from "Listed on the National Register of Historic Places"
 
 ## Setup
 
@@ -89,7 +92,7 @@ To extract everything again, delete `data/graph/extractions.jsonl` first. With t
 
 ## Examples
 
-Full results, with linked entities, paths and scores, are in `examples/`, run on 2026-12-17.
+Full results, with linked entities, paths and scores, are in `examples/`, run on 2026-12-17. Every completed demo run is kept, including the failure.
 
 | Question | Result |
 |---|---|
@@ -110,7 +113,15 @@ Full results, with linked entities, paths and scores, are in `examples/`, run on
 | Correctly abstained | 4 of 4 | 4 of 4 |
 | Median latency | 1.0 s | 5.0 s |
 
-In this test, switching graph traversal off (`--no-traversal`) made no clear difference: it found the same documents and wrongly abstained on 2 questions instead of 3. The questions were drafted and the answers graded by large language models, and the set is small, so small differences mean little. The questions and the scorer are in `eval/`.
+In this test, switching graph traversal off (`--no-traversal`) made no clear difference: it found the same documents and wrongly abstained on 2 questions instead of 3.
+
+| Wrong abstention | Cause |
+|---|---|
+| q02 | Linking missed the entity: the question describes the California condor without naming it |
+| q09 | Passage selection: "glacier" and the park's name lead to too many chunks, and neither gold passage was chosen |
+| q15 | Passage selection: all six places went to one of the two parks in the question |
+
+In all three the answering model refused, correctly given what it was shown. None was caused by a missing path or the score threshold. Latency leaves out waits for rate limits. The questions were drafted and the answers graded by large language models, and the set is small, so small differences mean little. The questions and the scorer are in `eval/`.
 
 ## Limitations
 
