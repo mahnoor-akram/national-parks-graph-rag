@@ -31,7 +31,7 @@ n	verdict	subject	predicate	object	chunk_id	quote	comment
 30	wrong	Kayenta Formation	PART_OF	Virgin River	zion-geology-01#c02	the river has reached the softer Kayenta Formation below	the river cuts the formation; it is not part of it
 31	supported	gray wolf	INHABITS	Rocky Mountain National Park	romo-ecology-02#c01	Gray wolves are native to Colorado and Rocky Mountain National Park (RMNP).	
 32	wrong	Everglades National Park	LOCATED_IN	Caribbean	ever-ecology-01#c01	Located at the confluence of temperate North America and the tropical Caribbean	the park lies at the edge of the region
-33	unclear	Civilian Conservation Corps	WORKED_IN	Bright Angel Trail	grca-history-01#c02	Hikers still use the resthouses along the Bright Angel Trail.	true in the page, but the quote does not name the builder
+33	unclear	Civilian Conservation Corps	WORKED_IN	Bright Angel Trail	grca-history-01#c02	Hikers still use the resthouses along the Bright Angel Trail.	implied by the page, but the quote does not name the builder
 34	supported	Hurricane Ridge	LOCATED_IN	Olympic National Park	olym-geology-01#c03	Millions of visitors each year traverse the high and winding road up to Hurricane Ridge	
 35	supported	Verkamp's Visitor Center	LOCATED_IN	Grand Canyon National Park	grca-history-02#c02	The National Park Service bought the building and opened Verkamp's Visitor Center in November 2008.	
 36	supported	alpine zone	LOCATED_IN	Yosemite National Park	yose-ecology-01#c03	The alpine zone of Yosemite begins near the 9,500 foot	
